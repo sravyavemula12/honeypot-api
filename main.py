@@ -1,19 +1,19 @@
 from fastapi import FastAPI, Request, HTTPException, status, Header, Depends
 from fastapi.responses import JSONResponse
 from typing import Optional
-import logging   # ✅ ADDED
+import logging
 
 from app.config import API_KEY
 from app.schemas import HoneypotRequest, HoneypotResponse
 from app.session_manager import session_store
-from app.scam_detection import update_risk_and_check_scam
+from app.scam_detection import update_risk_and_check_scam   # ✅ FIXED
 from app.intel_extraction import extract_intelligence_from_message
 from app.agent import generate_agent_reply
 from app.guvi_callback import maybe_send_final_callback
 
 
 # =========================
-# LOGGING CONFIG (VERY IMPORTANT)
+# LOGGING CONFIG
 # =========================
 logging.basicConfig(
     level=logging.INFO,
